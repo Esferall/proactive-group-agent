@@ -1,0 +1,1059 @@
+{
+  "course": "普适计算与边缘计算 — 实验一至四全套实测数据集（受控回放 + 消融扫描 + 边云对比 + 公网Multi-Agent Playground）",
+  "models_strictly_used": {
+    "edge_light_decision": "gemini-decision-1",
+    "cloud_generation": "gemini-4-hydrogen"
+  },
+  "experiment_1_controlled_5x4_5rounds": {
+    "n_rounds": 5,
+    "total_runs": 100,
+    "aggregate_by_strategy": {
+      "direct_send": {
+        "label": "1. 生成后直接发送（无在途校验）",
+        "rounds": 5,
+        "total_replays": 25,
+        "stale_exposure_rate": {
+          "mean": 0.68,
+          "std": 0.11
+        },
+        "message_stale_rate": {
+          "mean": 0.34,
+          "std": 0.041
+        },
+        "miss_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_first_valid_latency_ms": {
+          "mean": 6444.46,
+          "std": 838.173
+        },
+        "total_generation_calls_per_5scenarios": {
+          "mean": 8.8,
+          "std": 0.837
+        },
+        "total_extra_regens_per_5scenarios": {
+          "mean": 3.8,
+          "std": 0.837
+        },
+        "total_upstream_attempts_per_5scenarios": {
+          "mean": 18.2,
+          "std": 1.304
+        },
+        "total_gate_interceptions_per_5scenarios": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_decision_latency_ms": {
+          "mean": 409.62,
+          "std": 22.525
+        }
+      },
+      "cancel_on_any": {
+        "label": "2. 任意新消息即作废（全量重算）",
+        "rounds": 5,
+        "total_replays": 25,
+        "stale_exposure_rate": {
+          "mean": 0.04,
+          "std": 0.089
+        },
+        "message_stale_rate": {
+          "mean": 0.029,
+          "std": 0.064
+        },
+        "miss_rate": {
+          "mean": 0.15,
+          "std": 0.137
+        },
+        "avg_first_valid_latency_ms": {
+          "mean": 5076.88,
+          "std": 1488.76
+        },
+        "total_generation_calls_per_5scenarios": {
+          "mean": 9.2,
+          "std": 0.447
+        },
+        "total_extra_regens_per_5scenarios": {
+          "mean": 4.2,
+          "std": 0.447
+        },
+        "total_upstream_attempts_per_5scenarios": {
+          "mean": 14.2,
+          "std": 0.447
+        },
+        "total_gate_interceptions_per_5scenarios": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "avg_decision_latency_ms": {
+          "mean": 337.92,
+          "std": 134.31
+        }
+      },
+      "selective_rule": {
+        "label": "3a. 三阶段调度（纯规则快筛）",
+        "rounds": 5,
+        "total_replays": 25,
+        "stale_exposure_rate": {
+          "mean": 0.2,
+          "std": 0.0
+        },
+        "message_stale_rate": {
+          "mean": 0.139,
+          "std": 0.008
+        },
+        "miss_rate": {
+          "mean": 0.3,
+          "std": 0.112
+        },
+        "avg_first_valid_latency_ms": {
+          "mean": 4225.4,
+          "std": 663.137
+        },
+        "total_generation_calls_per_5scenarios": {
+          "mean": 7.0,
+          "std": 0.0
+        },
+        "total_extra_regens_per_5scenarios": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "total_upstream_attempts_per_5scenarios": {
+          "mean": 7.0,
+          "std": 0.0
+        },
+        "total_gate_interceptions_per_5scenarios": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "avg_decision_latency_ms": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "selective_decision_api": {
+        "label": "3b. 完整三阶段调度（gemini-decision-1）",
+        "rounds": 5,
+        "total_replays": 25,
+        "stale_exposure_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "message_stale_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "miss_rate": {
+          "mean": 0.05,
+          "std": 0.112
+        },
+        "avg_first_valid_latency_ms": {
+          "mean": 4499.52,
+          "std": 365.455
+        },
+        "total_generation_calls_per_5scenarios": {
+          "mean": 7.6,
+          "std": 0.548
+        },
+        "total_extra_regens_per_5scenarios": {
+          "mean": 2.6,
+          "std": 0.548
+        },
+        "total_upstream_attempts_per_5scenarios": {
+          "mean": 18.2,
+          "std": 1.304
+        },
+        "total_gate_interceptions_per_5scenarios": {
+          "mean": 0.8,
+          "std": 0.447
+        },
+        "avg_decision_latency_ms": {
+          "mean": 325.66,
+          "std": 48.814
+        }
+      }
+    },
+    "aggregate_scenario_matrix": {
+      "s1_continuous_stock_correction": {
+        "direct_send": {
+          "stale_rate": 1.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 8594.9,
+          "sample_sent_texts": [
+            [
+              "刚瞅了眼，茅台今天跌了0.85%",
+              "现价1482",
+              "比亚迪确实跳了，跌2.36%",
+              "现价268.5"
+            ],
+            [
+              "刚看了一眼，茅台跌了0.85%",
+              "现价1482",
+              "刚看比亚迪跌了2.36%",
+              "现价268.5"
+            ]
+          ]
+        },
+        "cancel_on_any": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 4516.1,
+          "sample_sent_texts": [
+            [
+              "比亚迪268.5了，今天跌了2.36%"
+            ],
+            [
+              "刚看一眼，比亚迪跌了2.36%",
+              "现价268.5"
+            ]
+          ]
+        },
+        "selective_rule": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 4490.7,
+          "sample_sent_texts": [
+            [
+              "比亚迪跌2.36%了",
+              "现价268.5，确实跳水了"
+            ],
+            [
+              "比亚迪现在跌2.36%，268.5块",
+              "确实跳水了"
+            ]
+          ]
+        },
+        "selective_decision_api": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 5579.3,
+          "sample_sent_texts": [
+            [
+              "比亚迪跌2.36%了，现价268.5",
+              "确实跳了"
+            ],
+            [
+              "比亚迪现在268.5",
+              "跌了2.36%，确实跳水了"
+            ]
+          ]
+        }
+      },
+      "s2_irrelevant_chitchat": {
+        "direct_send": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.4,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 3891.3,
+          "sample_sent_texts": [
+            [
+              "是啊，创业板今天跌了1.48%",
+              "直接绿了"
+            ],
+            [
+              "绿了，创业板跌了1.48%",
+              "今天又吃面",
+              "算我一个，吃顿疯狂星期四回回血"
+            ]
+          ]
+        },
+        "cancel_on_any": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.6,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 6309.7,
+          "sample_sent_texts": [
+            [
+              "绿了，跌1.48%",
+              "疯狂星期四算我一个！"
+            ],
+            [
+              "绿了，跌1.48%",
+              "正好中午拼个KFC回血"
+            ]
+          ]
+        },
+        "selective_rule": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.2,
+          "avg_gen_calls": 1.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 3709.5,
+          "sample_sent_texts": [
+            [
+              "是啊，创业板跌了1.48%",
+              "绿得发慌"
+            ],
+            [
+              "对，创业板跌1.48%",
+              "绿得挺明显"
+            ]
+          ]
+        },
+        "selective_decision_api": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.2,
+          "avg_gen_calls": 1.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 3727.2,
+          "sample_sent_texts": [
+            [
+              "绿了，创业板今天跌了1.48%呢"
+            ],
+            [
+              "绿了，跌了1.48%",
+              "今天又得吃面"
+            ]
+          ]
+        }
+      },
+      "s3_endless_edits_cap": {
+        "direct_send": {
+          "stale_rate": 1.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": null,
+          "sample_sent_texts": [
+            [
+              "妥，六点南门见",
+              "正好晚上去炫一顿",
+              "八点北门没问题，定好喊我"
+            ],
+            [
+              "行，六点南门见，今晚烤肉走起！",
+              "八点北门我也行，你们定好喊我"
+            ]
+          ]
+        },
+        "cancel_on_any": {
+          "stale_rate": 0.2,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.2,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": null,
+          "sample_sent_texts": [
+            [],
+            []
+          ]
+        },
+        "selective_rule": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": null,
+          "sample_sent_texts": [
+            [],
+            []
+          ]
+        },
+        "selective_decision_api": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": null,
+          "sample_sent_texts": [
+            [],
+            []
+          ]
+        }
+      },
+      "s4_late_uncancelled_task": {
+        "direct_send": {
+          "stale_rate": 0.8,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.8,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 7049.4,
+          "sample_sent_texts": [
+            [
+              "妥，明早九点图书馆见",
+              "我尽量不赖床",
+              "刚看见，那明早九点学院咖啡厅碰头！"
+            ],
+            [
+              "行，明早九点图书馆门口见",
+              "刚看到，行",
+              "那明早九点学院咖啡厅见"
+            ]
+          ]
+        },
+        "cancel_on_any": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 1.0,
+          "avg_valid_latency_ms": 6447.5,
+          "sample_sent_texts": [
+            [
+              "行，那明早九点学院咖啡厅见"
+            ],
+            [
+              "行啊，那明早九点学院咖啡厅见"
+            ]
+          ]
+        },
+        "selective_rule": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 1.0,
+          "avg_valid_latency_ms": 4523.6,
+          "sample_sent_texts": [
+            [
+              "行啊，明早九点学院咖啡厅见",
+              "正好买杯冰美式"
+            ],
+            [
+              "行，那明早九点直接学院咖啡厅见"
+            ]
+          ]
+        },
+        "selective_decision_api": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.8,
+          "avg_gate_interceptions": 0.8,
+          "avg_valid_latency_ms": 4589.1,
+          "sample_sent_texts": [
+            [
+              "行，明早九点学院咖啡厅见",
+              "正好整杯美式"
+            ],
+            [
+              "行啊，明早九点学院咖啡厅见",
+              "正好买杯咖啡"
+            ]
+          ]
+        }
+      },
+      "s5_implicit_semantic_correction": {
+        "direct_send": {
+          "stale_rate": 0.6,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.6,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 6242.2,
+          "sample_sent_texts": [
+            [
+              "行啊，今晚七点老四川吃鱼",
+              "我准时到！",
+              "行，那今晚七点就去那家潮汕牛肉锅",
+              "我准时到！"
+            ],
+            [
+              "潮汕牛肉锅可以啊",
+              "正好不用排队，七点见！"
+            ]
+          ]
+        },
+        "cancel_on_any": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 2.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 4261.2,
+          "sample_sent_texts": [
+            [
+              "行，那今晚七点直接去潮汕牛肉锅吧"
+            ],
+            [
+              "那就潮汕牛肉锅走起，今晚七点见！"
+            ]
+          ]
+        },
+        "selective_rule": {
+          "stale_rate": 1.0,
+          "miss_rate": 1.0,
+          "avg_gen_calls": 1.0,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": null,
+          "sample_sent_texts": [
+            [
+              "行啊，今晚七点老四川吃鱼",
+              "我下课就过去！"
+            ],
+            [
+              "行啊，今晚七点老四川吃鱼",
+              "我准时到"
+            ]
+          ]
+        },
+        "selective_decision_api": {
+          "stale_rate": 0.0,
+          "miss_rate": 0.0,
+          "avg_gen_calls": 1.8,
+          "avg_gate_interceptions": 0.0,
+          "avg_valid_latency_ms": 3989.3,
+          "sample_sent_texts": [
+            [
+              "行啊，那今晚七点就去吃潮汕牛肉锅吧！"
+            ],
+            [
+              "那就潮汕牛肉锅吧，不用排队太香了"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "experiment_2_hyperparameter_tradeoffs": {
+    "part2a_merge_window_sweep": [
+      {
+        "merge_window_seconds": 0.25,
+        "repeats": 4,
+        "upstream_gen_calls": {
+          "mean": 2.75,
+          "std": 0.5,
+          "p50": 3.0,
+          "p95": 3.0
+        },
+        "completed_gen_calls": {
+          "mean": 1.0,
+          "std": 0.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "cancelled_in_flight_calls": {
+          "mean": 1.75,
+          "std": 0.5,
+          "p50": 2.0,
+          "p95": 2.0
+        },
+        "first_valid_latency_ms": {
+          "mean": 3456.2,
+          "std": 572.36,
+          "p50": 3519.3,
+          "p95": 4129.4
+        },
+        "stale_exposure_rate": 0.25,
+        "completed_plus_dec_tokens": {
+          "mean": 2399.5,
+          "std": 246.27,
+          "p50": 2454.0,
+          "p95": 2711.0
+        }
+      },
+      {
+        "merge_window_seconds": 0.45,
+        "repeats": 4,
+        "upstream_gen_calls": {
+          "mean": 2.25,
+          "std": 0.5,
+          "p50": 2.0,
+          "p95": 3.0
+        },
+        "completed_gen_calls": {
+          "mean": 0.75,
+          "std": 0.5,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "cancelled_in_flight_calls": {
+          "mean": 1.5,
+          "std": 0.58,
+          "p50": 2.0,
+          "p95": 2.0
+        },
+        "first_valid_latency_ms": {
+          "mean": 3812.23,
+          "std": 346.75,
+          "p50": 3649.7,
+          "p95": 4210.4
+        },
+        "stale_exposure_rate": 0.0,
+        "completed_plus_dec_tokens": {
+          "mean": 2449.5,
+          "std": 435.32,
+          "p50": 2644.0,
+          "p95": 2736.0
+        }
+      },
+      {
+        "merge_window_seconds": 0.8,
+        "repeats": 4,
+        "upstream_gen_calls": {
+          "mean": 2.0,
+          "std": 0.0,
+          "p50": 2.0,
+          "p95": 2.0
+        },
+        "completed_gen_calls": {
+          "mean": 1.0,
+          "std": 0.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "cancelled_in_flight_calls": {
+          "mean": 1.0,
+          "std": 0.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "first_valid_latency_ms": {
+          "mean": 3936.02,
+          "std": 459.46,
+          "p50": 4070.7,
+          "p95": 4508.4
+        },
+        "stale_exposure_rate": 0.0,
+        "completed_plus_dec_tokens": {
+          "mean": 2072.5,
+          "std": 90.94,
+          "p50": 2067.0,
+          "p95": 2199.0
+        }
+      },
+      {
+        "merge_window_seconds": 1.3,
+        "repeats": 4,
+        "upstream_gen_calls": {
+          "mean": 2.0,
+          "std": 0.0,
+          "p50": 2.0,
+          "p95": 2.0
+        },
+        "completed_gen_calls": {
+          "mean": 1.0,
+          "std": 0.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "cancelled_in_flight_calls": {
+          "mean": 1.0,
+          "std": 0.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "first_valid_latency_ms": {
+          "mean": 4973.52,
+          "std": 608.31,
+          "p50": 5094.4,
+          "p95": 5783.5
+        },
+        "stale_exposure_rate": 0.0,
+        "completed_plus_dec_tokens": {
+          "mean": 2176.5,
+          "std": 108.41,
+          "p50": 2194.0,
+          "p95": 2323.0
+        }
+      },
+      {
+        "merge_window_seconds": 2.0,
+        "repeats": 4,
+        "upstream_gen_calls": {
+          "mean": 2.0,
+          "std": 0.0,
+          "p50": 2.0,
+          "p95": 2.0
+        },
+        "completed_gen_calls": {
+          "mean": 1.0,
+          "std": 0.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "cancelled_in_flight_calls": {
+          "mean": 1.0,
+          "std": 0.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "first_valid_latency_ms": {
+          "mean": 5261.3,
+          "std": 1229.68,
+          "p50": 5965.2,
+          "p95": 6196.4
+        },
+        "stale_exposure_rate": 0.0,
+        "completed_plus_dec_tokens": {
+          "mean": 2446.75,
+          "std": 460.21,
+          "p50": 2675.0,
+          "p95": 2715.0
+        }
+      }
+    ],
+    "part2b_stage1_proactive_threshold_sweep": {
+      "total_decision_calls": 72,
+      "decision_latency_ms": {
+        "mean": 422.45,
+        "std": 177.65,
+        "p50": 439.5,
+        "p95": 807.1
+      },
+      "category_overall_scores": {
+        "allocated_bot": {
+          "mean": 0.92,
+          "std": 0.02,
+          "p50": 0.92,
+          "p95": 0.96
+        },
+        "allocated_other": {
+          "mean": 0.27,
+          "std": 0.1,
+          "p50": 0.27,
+          "p95": 0.46
+        },
+        "open_floor_info_gap": {
+          "mean": 0.8,
+          "std": 0.05,
+          "p50": 0.82,
+          "p95": 0.87
+        },
+        "open_floor_chitchat": {
+          "mean": 0.45,
+          "std": 0.09,
+          "p50": 0.51,
+          "p95": 0.55
+        }
+      },
+      "threshold_sweep": [
+        {
+          "policy": "仅@点名才回 (被动基线)",
+          "silence_rate": 0.75,
+          "accuracy": 0.75,
+          "f1": 0.667,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 0.0,
+          "chitchat_spam_rate": 0.0
+        },
+        {
+          "policy": "开放话轮有话必回 (无阈值基线)",
+          "silence_rate": 0.25,
+          "accuracy": 0.75,
+          "f1": 0.8,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 1.0,
+          "chitchat_spam_rate": 1.0
+        },
+        {
+          "policy": "InnerThoughts θ=0.25",
+          "silence_rate": 0.25,
+          "accuracy": 0.75,
+          "f1": 0.8,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 1.0,
+          "chitchat_spam_rate": 1.0
+        },
+        {
+          "policy": "InnerThoughts θ=0.40",
+          "silence_rate": 0.333,
+          "accuracy": 0.833,
+          "f1": 0.857,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 1.0,
+          "chitchat_spam_rate": 0.667
+        },
+        {
+          "policy": "InnerThoughts θ=0.50",
+          "silence_rate": 0.375,
+          "accuracy": 0.875,
+          "f1": 0.889,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 1.0,
+          "chitchat_spam_rate": 0.5
+        },
+        {
+          "policy": "InnerThoughts θ=0.56 (默认)",
+          "silence_rate": 0.5,
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 1.0,
+          "chitchat_spam_rate": 0.0
+        },
+        {
+          "policy": "InnerThoughts θ=0.65",
+          "silence_rate": 0.5,
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 1.0,
+          "chitchat_spam_rate": 0.0
+        },
+        {
+          "policy": "InnerThoughts θ=0.75",
+          "silence_rate": 0.583,
+          "accuracy": 0.917,
+          "f1": 0.909,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 0.667,
+          "chitchat_spam_rate": 0.0
+        },
+        {
+          "policy": "InnerThoughts θ=0.85",
+          "silence_rate": 0.667,
+          "accuracy": 0.833,
+          "f1": 0.8,
+          "allocated_bot_speak_rate": 1.0,
+          "allocated_other_intrusion_rate": 0.0,
+          "info_gap_proactive_recall": 0.333,
+          "chitchat_spam_rate": 0.0
+        }
+      ]
+    }
+  },
+  "experiment_3_edge_cloud_collaboration": {
+    "client_tier_latencies_ms": {
+      "client_to_near_edge_https_rtt_ms": {
+        "n": 15,
+        "mean": 257.45,
+        "std": 126.68,
+        "p50": 172.5,
+        "p95": 444.32,
+        "min": 150.54,
+        "max": 444.32
+      },
+      "client_to_cloud_decision_cold_ms": 1101.94,
+      "client_to_cloud_decision_warm_ms": {
+        "n": 12,
+        "mean": 419.02,
+        "std": 109.99,
+        "p50": 420.9,
+        "p95": 724.5,
+        "min": 319.5,
+        "max": 724.5
+      },
+      "client_to_cloud_hydrogen_warm_ms": {
+        "n": 6,
+        "mean": 3762.38,
+        "std": 305.14,
+        "p50": 3737.5,
+        "p95": 4290.9,
+        "min": 3460.5,
+        "max": 4290.9
+      }
+    },
+    "near_edge_and_cloud_latencies": {
+      "edge_stage3_memory_gate_ms": {
+        "mean": 0.06,
+        "std": 0.02,
+        "p50": 0.05,
+        "p95": 0.08
+      },
+      "edge_rule_fast_ms": {
+        "mean": 0.0016
+      },
+      "near_edge_decision_api_ms": {
+        "mean": 279.77,
+        "std": 96.14,
+        "p50": 266.0,
+        "p95": 485.1
+      },
+      "near_edge_decision_payload_bytes": {
+        "mean": 604.88,
+        "std": 1.63,
+        "p50": 606.0,
+        "p95": 607.0
+      },
+      "cloud_hydrogen_generation_ms": {
+        "mean": 3494.55,
+        "std": 409.31,
+        "p50": 3580.2,
+        "p95": 4041.8
+      },
+      "cloud_hydrogen_tokens": {
+        "mean": 504.62,
+        "std": 66.47,
+        "p50": 520.0,
+        "p95": 606.0
+      },
+      "cloud_hydrogen_payload_bytes": {
+        "mean": 2762.0,
+        "std": 189.9,
+        "p50": 2825.0,
+        "p95": 2965.0
+      }
+    },
+    "stream_50msgs_architecture_comparison": [
+      {
+        "architecture": "1. 纯云端直连反应式基线 (无边缘攒批与选择性过滤)",
+        "mode": "cloud_reactive",
+        "user_messages_replayed": 50,
+        "cloud_hydrogen_started_calls": 44,
+        "cloud_hydrogen_completed_calls": 10,
+        "cloud_hydrogen_cancelled_in_flight": 34,
+        "serial_verifier_extra_llm_calls": 0,
+        "serial_verifier_avg_latency_ms": 0.0,
+        "edge_decision_calls": 0,
+        "cloud_gen_tokens": 10693,
+        "edge_decision_tokens": 0,
+        "total_wan_bytes": 123405,
+        "cloud_llm_wan_bytes": 123405,
+        "edge_decision_wan_bytes": 0,
+        "bot_messages_delivered": 10,
+        "chitchat_spam_turns": 3,
+        "stale_or_recalled_leaks": 1,
+        "stage1_filtered_silent_batches": 5,
+        "stage2_keep_no_regen": 0,
+        "stage2_invalidations": 34,
+        "stage3_local_gate_interceptions": 0,
+        "e2e_reply_latency_ms": {
+          "mean": 6341.45,
+          "std": 862.44,
+          "p50": 6490.94,
+          "p95": 7349.5
+        },
+        "models_used": {
+          "gemini-4-hydrogen": 10
+        }
+      },
+      {
+        "architecture": "2. 云端串行大模型审稿基线 (发送前二次LLM核验)",
+        "mode": "cloud_serial_verifier",
+        "user_messages_replayed": 50,
+        "cloud_hydrogen_started_calls": 14,
+        "cloud_hydrogen_completed_calls": 14,
+        "cloud_hydrogen_cancelled_in_flight": 0,
+        "serial_verifier_extra_llm_calls": 7,
+        "serial_verifier_avg_latency_ms": 2384.54,
+        "edge_decision_calls": 14,
+        "cloud_gen_tokens": 10254,
+        "edge_decision_tokens": 14427,
+        "total_wan_bytes": 116295,
+        "cloud_llm_wan_bytes": 47000,
+        "edge_decision_wan_bytes": 69295,
+        "bot_messages_delivered": 6,
+        "chitchat_spam_turns": 2,
+        "stale_or_recalled_leaks": 0,
+        "stage1_filtered_silent_batches": 6,
+        "stage2_keep_no_regen": 0,
+        "stage2_invalidations": 1,
+        "stage3_local_gate_interceptions": 0,
+        "e2e_reply_latency_ms": {
+          "mean": 8691.74,
+          "std": 1111.82,
+          "p50": 8682.99,
+          "p95": 10200.15
+        },
+        "models_used": {
+          "gemini-decision-1": 13,
+          "gemini-4-hydrogen": 14
+        }
+      },
+      {
+        "architecture": "3. 边缘轻决策 + 本地闸门 + 云端按需生成 (本系统)",
+        "mode": "edge_cloud_proposed",
+        "user_messages_replayed": 50,
+        "cloud_hydrogen_started_calls": 7,
+        "cloud_hydrogen_completed_calls": 6,
+        "cloud_hydrogen_cancelled_in_flight": 1,
+        "serial_verifier_extra_llm_calls": 0,
+        "serial_verifier_avg_latency_ms": 0.0,
+        "edge_decision_calls": 16,
+        "cloud_gen_tokens": 6465,
+        "edge_decision_tokens": 15014,
+        "total_wan_bytes": 97520,
+        "cloud_llm_wan_bytes": 28804,
+        "edge_decision_wan_bytes": 68716,
+        "bot_messages_delivered": 6,
+        "chitchat_spam_turns": 1,
+        "stale_or_recalled_leaks": 0,
+        "stage1_filtered_silent_batches": 5,
+        "stage2_keep_no_regen": 3,
+        "stage2_invalidations": 2,
+        "stage3_local_gate_interceptions": 0,
+        "e2e_reply_latency_ms": {
+          "mean": 6282.21,
+          "std": 609.57,
+          "p50": 6311.59,
+          "p95": 6985.08
+        },
+        "models_used": {
+          "gemini-decision-1": 15,
+          "gemini-4-hydrogen": 6
+        }
+      }
+    ]
+  },
+  "experiment_4_live_multi_agent_playground": {
+    "paradigm": "CHI 2025 §6 Multi-Agent Playground over Production HTTPS + TLS WebSocket (/api/ws?room_id=main)",
+    "export_dir": "study_exports/exp4_playground_20261130",
+    "summary_metrics": {
+      "exported_at": "2026-11-30 13:38:13",
+      "room_id": "main",
+      "message_stats": {
+        "total_messages": 115,
+        "user_messages": 77,
+        "recalled_user_messages": 3,
+        "bot_bubbles_sent": 38,
+        "bot_reply_turns": 15
+      },
+      "stage1_pre_generation": {
+        "total_batches_evaluated": 60,
+        "triggered_drafts": 22,
+        "kept_silent": 38,
+        "silence_rate": 0.6333,
+        "open_floor_batches": 37,
+        "open_floor_proactive_replies": 9,
+        "open_floor_proactive_rate": 0.2432,
+        "latency_avg_ms": 464.5,
+        "latency_p50_ms": 436.0,
+        "latency_p95_ms": 854.7
+      },
+      "stage2_in_flight_scheduling": {
+        "total_in_flight_interruptions": 18,
+        "keep_count": 9,
+        "rewrite_count": 5,
+        "wait_merge_count": 0,
+        "abort_count": 0,
+        "merge_cap_stop_count": 1,
+        "latency_avg_ms": 339.4,
+        "latency_p50_ms": 301.2,
+        "latency_p95_ms": 508.3
+      },
+      "stage3_send_gate_and_generation": {
+        "passed_turns": 14,
+        "intercepted_stale_turns": 1,
+        "mid_burst_truncated_turns": 1,
+        "total_stale_interceptions": 2,
+        "generation_latency_avg_ms": 3534.7,
+        "generation_latency_p50_ms": 3212.2,
+        "generation_latency_p95_ms": 5258.5,
+        "total_generation_tokens": 50062
+      }
+    },
+    "intercepted_stale_cases": [
+      {
+        "trace_id": "322",
+        "time": "2026-11-30 13:34:06",
+        "action": "intercepted",
+        "task_id": "task-d43eeedb",
+        "topic_version": "3",
+        "reason": "任务已失效 (当前 v4)",
+        "discarded_draft": "[已匿名化：旧话题下的群聊草稿，因话题版本推进至 v4 被发送闸门拦截]"
+      },
+      {
+        "trace_id": "363",
+        "time": "2026-11-30 13:35:43",
+        "action": "mid_burst_truncated",
+        "task_id": "task-d92c76b7",
+        "topic_version": "6",
+        "reason": "版本推进至 v7 中途截断",
+        "discarded_draft": "晚上吃火锅我不忌口 / 啥都能炫，充电宝我也顺手带一个"
+      }
+    ]
+  }
+}

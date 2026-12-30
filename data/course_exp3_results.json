@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-11-30 11:40:13",
+  "exp3_edge_cloud": {
+    "part3a_component_latencies": {
+      "edge_stage3_memory_gate_ms": {
+        "mean": 0.06,
+        "std": 0.02,
+        "p50": 0.05,
+        "p95": 0.08
+      },
+      "edge_rule_fast_ms": {
+        "mean": 0.0016
+      },
+      "near_edge_decision_api_ms": {
+        "mean": 279.77,
+        "std": 96.14,
+        "p50": 266.0,
+        "p95": 485.1
+      },
+      "near_edge_decision_payload_bytes": {
+        "mean": 604.88,
+        "std": 1.63,
+        "p50": 606.0,
+        "p95": 607.0
+      },
+      "cloud_hydrogen_generation_ms": {
+        "mean": 3494.55,
+        "std": 409.31,
+        "p50": 3580.2,
+        "p95": 4041.8
+      },
+      "cloud_hydrogen_tokens": {
+        "mean": 504.62,
+        "std": 66.47,
+        "p50": 520.0,
+        "p95": 606.0
+      },
+      "cloud_hydrogen_payload_bytes": {
+        "mean": 2762.0,
+        "std": 189.9,
+        "p50": 2825.0,
+        "p95": 2965.0
+      }
+    },
+    "part3b_stream50_architectures": [
+      {
+        "architecture": "1. 纯云端直连反应式基线 (无边缘攒批与选择性过滤)",
+        "mode": "cloud_reactive",
+        "user_messages_replayed": 50,
+        "cloud_hydrogen_started_calls": 44,
+        "cloud_hydrogen_completed_calls": 10,
+        "cloud_hydrogen_cancelled_in_flight": 34,
+        "serial_verifier_extra_llm_calls": 0,
+        "serial_verifier_avg_latency_ms": 0.0,
+        "edge_decision_calls": 0,
+        "cloud_gen_tokens": 10693,
+        "edge_decision_tokens": 0,
+        "total_wan_bytes": 123405,
+        "cloud_llm_wan_bytes": 123405,
+        "edge_decision_wan_bytes": 0,
+        "bot_messages_delivered": 10,
+        "chitchat_spam_turns": 3,
+        "stale_or_recalled_leaks": 1,
+        "stage1_filtered_silent_batches": 5,
+        "stage2_keep_no_regen": 0,
+        "stage2_invalidations": 34,
+        "stage3_local_gate_interceptions": 0,
+        "e2e_reply_latency_ms": {
+          "mean": 6341.45,
+          "std": 862.44,
+          "p50": 6490.94,
+          "p95": 7349.5
+        },
+        "models_used": {
+          "gemini-4-hydrogen": 10
+        }
+      },
+      {
+        "architecture": "2. 云端串行大模型审稿基线 (发送前二次LLM核验)",
+        "mode": "cloud_serial_verifier",
+        "user_messages_replayed": 50,
+        "cloud_hydrogen_started_calls": 14,
+        "cloud_hydrogen_completed_calls": 14,
+        "cloud_hydrogen_cancelled_in_flight": 0,
+        "serial_verifier_extra_llm_calls": 7,
+        "serial_verifier_avg_latency_ms": 2384.54,
+        "edge_decision_calls": 14,
+        "cloud_gen_tokens": 10254,
+        "edge_decision_tokens": 14427,
+        "total_wan_bytes": 116295,
+        "cloud_llm_wan_bytes": 47000,
+        "edge_decision_wan_bytes": 69295,
+        "bot_messages_delivered": 6,
+        "chitchat_spam_turns": 2,
+        "stale_or_recalled_leaks": 0,
+        "stage1_filtered_silent_batches": 6,
+        "stage2_keep_no_regen": 0,
+        "stage2_invalidations": 1,
+        "stage3_local_gate_interceptions": 0,
+        "e2e_reply_latency_ms": {
+          "mean": 8691.74,
+          "std": 1111.82,
+          "p50": 8682.99,
+          "p95": 10200.15
+        },
+        "models_used": {
+          "gemini-decision-1": 13,
+          "gemini-4-hydrogen": 14
+        }
+      },
+      {
+        "architecture": "3. 边缘轻决策 + 本地闸门 + 云端按需生成 (本系统)",
+        "mode": "edge_cloud_proposed",
+        "user_messages_replayed": 50,
+        "cloud_hydrogen_started_calls": 7,
+        "cloud_hydrogen_completed_calls": 6,
+        "cloud_hydrogen_cancelled_in_flight": 1,
+        "serial_verifier_extra_llm_calls": 0,
+        "serial_verifier_avg_latency_ms": 0.0,
+        "edge_decision_calls": 16,
+        "cloud_gen_tokens": 6465,
+        "edge_decision_tokens": 15014,
+        "total_wan_bytes": 97520,
+        "cloud_llm_wan_bytes": 28804,
+        "edge_decision_wan_bytes": 68716,
+        "bot_messages_delivered": 6,
+        "chitchat_spam_turns": 1,
+        "stale_or_recalled_leaks": 0,
+        "stage1_filtered_silent_batches": 5,
+        "stage2_keep_no_regen": 3,
+        "stage2_invalidations": 2,
+        "stage3_local_gate_interceptions": 0,
+        "e2e_reply_latency_ms": {
+          "mean": 6282.21,
+          "std": 609.57,
+          "p50": 6311.59,
+          "p95": 6985.08
+        },
+        "models_used": {
+          "gemini-decision-1": 15,
+          "gemini-4-hydrogen": 6
+        }
+      }
+    ]
+  }
+}
